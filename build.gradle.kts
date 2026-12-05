@@ -1,5 +1,7 @@
 plugins {
-    id("java")
+    java
+    application
+    alias(libs.plugins.kotlin.jvm)
 }
 
 group = "ua.kpi.comsys"
@@ -9,10 +11,30 @@ repositories {
     mavenCentral()
 }
 
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(25))
+    }
+}
+
+kotlin {
+    jvmToolchain(25)
+    compilerOptions {
+        freeCompilerArgs.add("-Xjspecify-annotations=strict")
+    }
+}
+
 dependencies {
-    testImplementation(platform("org.junit:junit-bom:6.0.0"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    implementation(libs.jspecify)
+    implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.coroutines.jdk8)
+
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.platform.launcher)
+}
+
+application {
+    mainClass.set("ua.kpi.comsys.java.HybridApp")
 }
 
 tasks.test {
