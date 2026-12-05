@@ -2,6 +2,7 @@ plugins {
     java
     application
     alias(libs.plugins.kotlin.jvm)
+    jacoco
 }
 
 group = "ua.kpi.comsys"
@@ -39,4 +40,16 @@ application {
 
 tasks.test {
     useJUnitPlatform()
+    finalizedBy(tasks.jacocoTestReport)
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    classDirectories.setFrom(
+        files(classDirectories.files.map {
+            fileTree(it) {
+                exclude("ua/kpi/comsys/java/HybridApp.class")
+            }
+        })
+    )
 }

@@ -57,7 +57,6 @@ class ProductCatalogOptimizer(
 
     override fun close() {
         loomDispatcher.close()
-        virtualExecutor.close()
     }
 
     companion object {
@@ -75,7 +74,7 @@ class ProductCatalogOptimizer(
         ): CompletableFuture<PricingSummary> {
             val optimizer = ProductCatalogOptimizer(repository)
             return optimizer.calculateBatchValueAsync(productIds, defaultPrice)
-                .whenComplete { _, _ -> optimizer.close() }
+                .whenCompleteAsync { _, _ -> optimizer.close() }
         }
     }
 }
